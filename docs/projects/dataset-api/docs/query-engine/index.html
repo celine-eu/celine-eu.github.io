@@ -4956,6 +4956,10 @@
 <p><code>count</code> is the number of rows on this page; <code>total</code> is the number of rows the
 statement yields after row filters (<code>null</code> with <code>skip_count</code>); <code>limit</code> and
 <code>offset</code> echo the values actually applied.</p>
+<p>This JSON is the response unless the client asks for another representation, with
+<code>?format=&lt;name&gt;</code> or an <code>Accept</code> naming a registered renderer's media type. Renderers are
+plugins; without one installed, or without the request asking, nothing changes. See
+<a href="../output-renderers/">output-renderers.md</a>.</p>
 <hr />
 <h2 id="sql-validation-rules">SQL Validation Rules</h2>
 <h3 id="statement-restrictions">Statement restrictions</h3>
