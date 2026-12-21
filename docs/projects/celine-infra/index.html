@@ -6203,6 +6203,22 @@ to a release: the tag is the version of <code>platform.yaml</code>.</p>
 <td>the session cookie's name (oauth2-proxy <code>cookie_name</code>; the CSRF cookie becomes <code>&lt;name&gt;_csrf</code>). An environment whose domain sits under another's needs its own: oauth2-proxy sets its cookie on <code>.&lt;domain&gt;</code>, so the outer environment's cookie reaches the inner one's hosts under the same default name and the inner proxy, unable to validate it, signs in again in a loop. Letters, digits, <code>_ . -</code>, no <code>__Host-</code>/<code>__Secure-</code> prefix, or the render stops. Default <code>_oauth2_proxy</code></td>
 </tr>
 <tr>
+<td><code>auth_setup.trusted_proxy_ips</code></td>
+<td>the IPs or CIDRs allowed to set <code>X-Forwarded-*</code> (oauth2-proxy <code>trusted_proxy_ips</code>): the ingress controller's pods, e.g. the cluster's pod CIDR. Not an IPv4 address or CIDR: the render stops. Unset: every caller is trusted, and oauth2-proxy warns at start. Needs oauth2-proxy v7.15 or later, which refuses to start otherwise</td>
+</tr>
+<tr>
+<td><code>auth_setup.signing_algs</code></td>
+<td>the only signing algorithms accepted on the provider's tokens and on bearer JWTs (oauth2-proxy <code>oidc_enabled_signing_algs</code>), e.g. <code>[RS256]</code>. Unset: the provider's. Needs oauth2-proxy v7.15 or later</td>
+</tr>
+<tr>
+<td><code>auth_setup.code_challenge_method</code></td>
+<td>PKCE on the sign-in (oauth2-proxy <code>code_challenge_method</code>). Default <code>S256</code>; <code>""</code> for none</td>
+</tr>
+<tr>
+<td><code>oauth2_proxy.image_tag</code></td>
+<td>oauth2-proxy's tag. Default <code>v7.15.6</code>, over the chart's v7.12.0. With <code>image_digests</code>, pinned as <code>tag@digest</code></td>
+</tr>
+<tr>
 <td><code>oauth2_proxy.provider_ca</code></td>
 <td><code>{configmap, key}</code>: a CA bundle in a ConfigMap of the namespace (e.g. trust-manager's <code>platform-ca-bundle</code>, key <code>ca-certificates.crt</code>) mounted into oauth2-proxy as <code>OAUTH2_PROXY_PROVIDER_CA_FILES</code>, for a provider whose certificate comes from a private CA (a realm on <code>keycloak.internal_ingress</code>). Both keys required; refused with <code>tls_setup.self_signed</code>. Default none</td>
 </tr>

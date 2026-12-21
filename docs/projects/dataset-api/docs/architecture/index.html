@@ -4705,8 +4705,27 @@ In practice:
 <li>output renderers: the <code>celine.dataset.renderers</code> entry-point group — other
   representations of a <code>POST /query</code> result, on request only
   (<a href="../output-renderers/">output-renderers.md</a>)</li>
-<li>the public API for extensions: <code>celine.dataset.ext</code></li>
+<li>the public API for extensions: <code>celine.dataset.ext</code>. Besides the registries and
+  models, it gives a plugin route what the host's own query path uses:</li>
+<li><code>check_row_policy(ds, ref_table=None, layers=None, audit=None)</code> — the row-policy
+    gate for one dataset, after <code>enforce_dataset_access</code> admitted the caller. Without
+    <code>layers</code> it reads the entry's <code>person</code> / <code>organization</code> layers as <code>POST /query</code>
+    does; it refuses with <code>Refused</code> (<code>403 row_policy_denied</code>, <code>row_policy_undeclared</code>
+    or <code>row_filter_unenforceable</code>) and otherwise returns the layers, so the route can
+    apply the handlers they name. It narrows nothing itself.</li>
+<li><code>connector_base_url(participant_id=None)</code> — the internal URL of the dataspace
+    connector serving that participant (<code>CONNECTOR_INTERNAL_URL</code>, or its entry in
+    <code>CONNECTOR_INTERNAL_URLS</code>; an unlisted participant is <code>401</code>, no connector <code>503</code>).</li>
+<li><code>await connector_service_headers()</code> — the bearer header authenticating this
+    service to the connector's <code>/internal/*</code> API (empty when no OIDC client is set).</li>
+<li><code>Refused</code> — the <code>HTTPException</code> the gates raise, carrying its audit <code>reason</code>.</li>
 </ul>
+<p>The underscored names these wrap (<code>executor._check_row_policy</code>,
+  <code>security.edr._connector_base</code>, <code>security.edr._service_headers</code>) still work but are
+  internal; import the public ones.
+- backend settings for plugins: <code>backend_config.options</code>, a free-form mapping stored
+  with the catalogue entry and never read by the service
+  (<a href="../catalogue-management/#import-format">catalogue-management.md</a>)</p>
 
 
 
