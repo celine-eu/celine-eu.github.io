@@ -5684,6 +5684,10 @@ auth-setup's dashboard (<code>nginx:alpine</code>, root) does not pass: keep it 
 <td>names the pooler's pgbouncer tag (otherwise the CNPG operator's), so the map can pin it</td>
 </tr>
 <tr>
+<td><code>postgres_db.postgis_image_tag</code></td>
+<td>the postgis tag of the Cluster and the Jobs, default <code>17</code>; <code>image_digests</code> is looked up under it. Changing it changes the Cluster's <code>imageName</code>, so Postgres restarts (pinned or not); after a PostGIS release change run <code>SELECT postgis_extensions_upgrade();</code> in each database that has PostGIS</td>
+</tr>
+<tr>
 <td><code>postgres_db.pin_cluster_image</code></td>
 <td><code>true</code>: the postgis Cluster's image is pinned too. Off by default because a changed <code>imageName</code> restarts Postgres; the postgres-db Jobs take the digest as soon as it is listed</td>
 </tr>
