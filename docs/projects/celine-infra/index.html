@@ -5595,6 +5595,10 @@ another namespace is chained):</p>
 <td>default <code>true</code>; <code>false</code> where the cluster already runs the CloudNativePG operator (never where this release is installed: helmfile would remove it)</td>
 </tr>
 <tr>
+<td><code>cnpg.barman_cloud.enabled</code></td>
+<td>default <code>false</code>. <code>true</code> installs the Barman Cloud Plugin (release <code>barman-cloud</code>, chart 0.8.1 / v0.15.1) beside the operator, for <code>postgres_db.backup.method: plugin</code>; needs cert-manager. Its plugin and sidecar images are pinned from <code>image_digests</code> (tag <code>v0.15.1</code>)</td>
+</tr>
+<tr>
 <td><code>celine_services.migrate_resources</code></td>
 <td>requests/limits of the services' <code>migrate</code> init container (default none)</td>
 </tr>
