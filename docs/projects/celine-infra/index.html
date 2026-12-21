@@ -5755,6 +5755,18 @@ none, need every pod sized. These keys are optional; unset, the pods render as b
 <td>the post-deploy Jobs (grants, table tuning). Default none</td>
 </tr>
 <tr>
+<td><code>postgres_db.backup.method</code></td>
+<td><code>barmanObjectStore</code> (default: CNPG's in-tree backup, removed in CNPG 1.32) or <code>plugin</code>: the Barman Cloud Plugin (an ObjectStore named <code>backup.objectStoreName</code> or the cluster's, the cluster's WAL archiver, a plugin ScheduledBackup). The plugin needs CNPG &gt;= 1.30 with the plugin installed. Both keep the same <code>destinationPath</code> layout</td>
+</tr>
+<tr>
+<td><code>postgres_db.backup.gcs.existingSecret</code></td>
+<td>a Secret already in the namespace holding the GCS key (key <code>backup.gcs.existingSecretKey</code>, default <code>gcs.json</code>) instead of <code>backup.gcs.applicationCredentials</code></td>
+</tr>
+<tr>
+<td><code>postgres_db.backup.immediate</code></td>
+<td><code>plugin</code>: a first base backup as soon as the ScheduledBackup exists</td>
+</tr>
+<tr>
 <td><code>tls_setup.cert_manager.resources.&lt;part&gt;</code></td>
 <td><code>controller</code>, <code>webhook</code>, <code>cainjector</code>, <code>startupapicheck</code>. Default none</td>
 </tr>
